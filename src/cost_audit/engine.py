@@ -205,8 +205,8 @@ def calculate(tables: dict[str, list[Row]], synthetic: bool = False) -> Row:
                     if twice > 0 and amount(by_run[rid]) > twice:
                         outliers.add(rid)
         summary["totals"].append(stats)
-        for idx, a in enumerate(costs):
-            if a["list_cost"] <= 0:
+        for idx, a in enumerate(allocations):
+            if a["list_currency"] != currency or a["list_cost"] <= 0:
                 continue
             wid = key(a, "workspace_id resource")
             run_id = key(a, run_fields)
@@ -312,6 +312,12 @@ def compare(before: Row, after: Row) -> list[Row]:
             if a["list_currency"] == currency
         }
 
+    def jobs(data: Row, currency: str) -> dict[tuple[str, ...], Row]:
+        return {key(j, "workspace_id job"): j for j in data["jobs"] if j["currency"] == currency}
+
+    def degraded(x: Row, y: Row) -> bool:
+        return bool(y["p95_seconds"] > x["p95_seconds"] or y["success_rate"] < x["success_rate"])
+
     a, b = [{r["currency"]: r for r in data["totals"]} for data in (before, after)]
     out = []
     for c in sorted(set(a) | set(b)):
@@ -334,22 +340,28 @@ def compare(before: Row, after: Row) -> list[Row]:
                     reasons.append("within-period price transition")
                     break
 
-            def units(data: Row, c: str = c) -> dict[tuple[str, ...], D]:
-                return {
-                    key(j, "workspace_id job"): j["units"]
-                    for j in data["jobs"]
-                    if j["currency"] == c
-                }
-
+            previous, current = jobs(before, c), jobs(after, c)
+            old_scope, new_scope = scope(before, c), scope(after, c)
+            common = previous.keys() & current.keys()
             if (
-                units(before) != units(after)
-                or x["units"] != y["units"]
-                or scope(before, c) != scope(after, c)
+                x["units"] != y["units"]
+                or previous.keys() != current.keys()
+                or old_scope != new_scope
+                or any(previous[j]["units"] != current[j]["units"] for j in common)
             ):
                 reasons.append("workload changed")
+            # The available service metrics cover whole jobs only.
+            for group, job_rows in ((old_scope, previous), (new_scope, current)):
+                if (
+                    len(group) != len(job_rows)
+                    or any(not k[2] for k in group)
+                    or any(not j["units"] for j in job_rows.values())
+                ):
+                    reasons.append("incomplete or mixed job workload")
+                    break
             if signature(before, c) != signature(after, c):
                 reasons.append("prices changed")
-            if y["p95_seconds"] > x["p95_seconds"] or y["success_rate"] < x["success_rate"]:
+            if degraded(x, y) or any(degraded(previous[j], current[j]) for j in common):
                 reasons.append("service degraded")
         out.append(
             dict(

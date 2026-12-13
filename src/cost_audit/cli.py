@@ -48,6 +48,12 @@ def run() -> int:
         return 0
     if args.command == "report":
         data = json.loads(args.input.read_text(), parse_float=D)
+        if not isinstance(data, dict):
+            raise ValueError("Expected an audit object")
+        if data.get("valid") is False and data.get("pricing_issues"):
+            write_report(data, args.out)
+            print(args.out / "audit.json")
+            return 2
         for row in data["totals"] + data["findings"]:
             for field in ("low", "high", "coverage", "list_cost", "modeled_low", "modeled_high"):
                 if field in row:

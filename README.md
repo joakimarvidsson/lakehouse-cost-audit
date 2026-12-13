@@ -40,7 +40,11 @@ uv run lakehouse-cost-audit report .local/snapshot/audit.json --out .local/rende
 uv run lakehouse-cost-audit compare reports/demo/inputs reports/demo/healthy/inputs --out .local/change.json
 ```
 
-Missing, duplicate or ambiguous matched rates return status 2 and identify affected records. Invalid schemas, duplicate identifiers and invalid quantities stop processing. The report command accepts locally generated, valid audit JSON. Monetary values are decimal strings. Keep zero separate from unavailable values.
+Missing, duplicate or ambiguous matched rates return status 2 and identify affected records. Invalid schemas, duplicate identifiers and invalid quantities stop processing. The report command accepts locally generated audit JSON. For a pricing error it preserves the evidence in audit.json, returns status 2 and skips the dashboard. Monetary values are decimal strings. Keep zero separate from unavailable values.
+
+## When to withhold a reduction
+
+Suppose one job slows from 100 to 280 seconds at p95 while another stays at 300 seconds. The combined p95 can remain unchanged even when service deteriorates. The comparison withholds the reduction if p95 rises or success rate falls for any matched job or the overall currency group. Each job must have positive successful output, a single known workload and matching volume. Split mixed jobs into consistent scopes before comparing.
 
 ## Evidence boundary
 
