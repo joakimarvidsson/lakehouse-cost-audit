@@ -1,0 +1,3 @@
+workspace_id,resource,kind,active_hours
+west,lab,interactive,12
+west,sql,warehouse,24

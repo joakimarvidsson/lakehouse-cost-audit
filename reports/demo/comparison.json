@@ -1,0 +1,14 @@
+[
+  {
+    "currency": "USD",
+    "before_list": "2000",
+    "after_list": "1080",
+    "before_p95": null,
+    "after_p95": null,
+    "comparable": false,
+    "reasons": [
+      "missing currency, workload volume or run telemetry"
+    ],
+    "list_cost_reduction": null
+  }
+]

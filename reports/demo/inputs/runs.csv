@@ -1,0 +1,5 @@
+workspace_id,job,run,success,duration_s,units,retry_share,coverage
+west,daily,r1,1,100,1000,0,1
+west,daily,r2,1,100,1000,0,1
+west,daily,r3,1,100,1000,0,1
+west,daily,r4,1,100,1000,.5,1

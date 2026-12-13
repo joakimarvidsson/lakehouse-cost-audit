@@ -1,0 +1,422 @@
+{
+  "valid": true,
+  "synthetic": true,
+  "record_count": 8,
+  "totals": [
+    {
+      "currency": "USD",
+      "list_cost": "2000",
+      "modeled_low": "197.5000",
+      "modeled_high": "592.5000",
+      "measured_runs": 4,
+      "complete": false,
+      "cost_per_success": null,
+      "cost_per_unit": null,
+      "p95_seconds": null,
+      "success_rate": null,
+      "units": null
+    }
+  ],
+  "findings": [
+    {
+      "rule": "oversized",
+      "owner": "team-a",
+      "resource": "batch",
+      "workspace": "west",
+      "job": "daily",
+      "run": "r1",
+      "allocation": 0,
+      "currency": "USD",
+      "evidence": "p95 CPU 12.0%, memory 26.0%",
+      "coverage": "1",
+      "confidence": "low",
+      "counterfactual": "Canary a smaller node size",
+      "risk": "Memory pressure",
+      "validation": "Compare spill, errors and p95",
+      "rollback": "Restore previous size",
+      "low": "12.5000",
+      "high": "37.5000",
+      "disposition": "modeled"
+    },
+    {
+      "rule": "oversized",
+      "owner": "team-a",
+      "resource": "batch",
+      "workspace": "west",
+      "job": "daily",
+      "run": "r2",
+      "allocation": 1,
+      "currency": "USD",
+      "evidence": "p95 CPU 12.0%, memory 26.0%",
+      "coverage": "1",
+      "confidence": "low",
+      "counterfactual": "Canary a smaller node size",
+      "risk": "Memory pressure",
+      "validation": "Compare spill, errors and p95",
+      "rollback": "Restore previous size",
+      "low": "12.5000",
+      "high": "37.5000",
+      "disposition": "modeled"
+    },
+    {
+      "rule": "oversized",
+      "owner": "team-a",
+      "resource": "batch",
+      "workspace": "west",
+      "job": "daily",
+      "run": "r3",
+      "allocation": 2,
+      "currency": "USD",
+      "evidence": "p95 CPU 12.0%, memory 26.0%",
+      "coverage": "1",
+      "confidence": "low",
+      "counterfactual": "Canary a smaller node size",
+      "risk": "Memory pressure",
+      "validation": "Compare spill, errors and p95",
+      "rollback": "Restore previous size",
+      "low": "12.5000",
+      "high": "37.5000",
+      "disposition": "modeled"
+    },
+    {
+      "rule": "retry",
+      "owner": "team-a",
+      "resource": "batch",
+      "workspace": "west",
+      "job": "daily",
+      "run": "r4",
+      "allocation": 3,
+      "currency": "USD",
+      "evidence": "Retry cost share 50.0%",
+      "coverage": "1",
+      "confidence": "medium",
+      "counterfactual": "Eliminate repeated attempts",
+      "risk": "Reduced resilience",
+      "validation": "Replay failed inputs and compare success rate",
+      "rollback": "Reinstate retry policy",
+      "low": "100.000",
+      "high": "300.000",
+      "disposition": "modeled"
+    },
+    {
+      "rule": "oversized",
+      "owner": "team-a",
+      "resource": "batch",
+      "workspace": "west",
+      "job": "daily",
+      "run": "r4",
+      "allocation": 3,
+      "currency": "USD",
+      "evidence": "p95 CPU 12.0%, memory 26.0%",
+      "coverage": "1",
+      "confidence": "low",
+      "counterfactual": "Canary a smaller node size",
+      "risk": "Memory pressure",
+      "validation": "Compare spill, errors and p95",
+      "rollback": "Restore previous size",
+      "low": "0.00",
+      "high": "0.00",
+      "disposition": "overlap"
+    },
+    {
+      "rule": "expensive_run",
+      "owner": "team-a",
+      "resource": "batch",
+      "workspace": "west",
+      "job": "daily",
+      "run": "r4",
+      "allocation": 3,
+      "currency": "USD",
+      "evidence": "Run exceeds twice the peer median",
+      "coverage": "1",
+      "confidence": "low",
+      "counterfactual": "Inspect the outlier plan",
+      "risk": "Changing data volume",
+      "validation": "Compare input volume and query plan",
+      "rollback": "Revert plan changes",
+      "low": "0.00",
+      "high": "0.00",
+      "disposition": "review"
+    },
+    {
+      "rule": "missing_tag",
+      "owner": "team-c",
+      "resource": "lab",
+      "workspace": "west",
+      "job": "",
+      "run": "",
+      "allocation": 4,
+      "currency": "USD",
+      "evidence": "No cost-centre tag",
+      "coverage": "1",
+      "confidence": "low",
+      "counterfactual": "Assign a cost centre",
+      "risk": "Misallocation",
+      "validation": "Confirm owner and check next export",
+      "rollback": "Restore tag map",
+      "low": "0.00",
+      "high": "0.00",
+      "disposition": "review"
+    },
+    {
+      "rule": "interactive",
+      "owner": "team-c",
+      "resource": "lab",
+      "workspace": "west",
+      "job": "",
+      "run": "",
+      "allocation": 4,
+      "currency": "USD",
+      "evidence": "80 active hours",
+      "coverage": "1",
+      "confidence": "low",
+      "counterfactual": "Review interactive lifetime",
+      "risk": "Interrupted sessions",
+      "validation": "Confirm working hours with owner",
+      "rollback": "Restore schedule",
+      "low": "0.00",
+      "high": "0.00",
+      "disposition": "review"
+    },
+    {
+      "rule": "idle_warehouse",
+      "owner": "team-b",
+      "resource": "sql",
+      "workspace": "west",
+      "job": "",
+      "run": "",
+      "allocation": 5,
+      "currency": "USD",
+      "evidence": "Idle 60.0%, busy 6.0%",
+      "coverage": "1",
+      "confidence": "low",
+      "counterfactual": "Test a shorter auto-stop delay",
+      "risk": "Cold starts",
+      "validation": "Check queue depth and p95 latency",
+      "rollback": "Restore previous auto-stop",
+      "low": "60.0000",
+      "high": "180.0000",
+      "disposition": "modeled"
+    }
+  ],
+  "external_totals": [],
+  "telemetry": [
+    "contract_prices",
+    "nodes",
+    "queries",
+    "resources",
+    "runs",
+    "warehouse_events"
+  ],
+  "contract_totals": [
+    {
+      "contract_currency": "USD",
+      "contract_cost": "1500.00"
+    }
+  ],
+  "allocations": [
+    {
+      "period": "2026-01",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "batch",
+      "job": "daily",
+      "run": "r1",
+      "workload": "jobs",
+      "tag": "core",
+      "owner": "team-a",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-01",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "batch",
+      "job": "daily",
+      "run": "r2",
+      "workload": "jobs",
+      "tag": "core",
+      "owner": "team-a",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-01",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "batch",
+      "job": "daily",
+      "run": "r3",
+      "workload": "jobs",
+      "tag": "core",
+      "owner": "team-a",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-01",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "batch",
+      "job": "daily",
+      "run": "r4",
+      "workload": "jobs",
+      "tag": "core",
+      "owner": "team-a",
+      "quantity": "400",
+      "list_cost": "800"
+    },
+    {
+      "period": "2026-01",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "lab",
+      "job": "",
+      "run": "",
+      "workload": "interactive",
+      "tag": "",
+      "owner": "team-c",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-01",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "sql",
+      "job": "",
+      "run": "",
+      "workload": "BI",
+      "tag": "ops",
+      "owner": "team-b",
+      "quantity": "200",
+      "list_cost": "400"
+    }
+  ],
+  "reconciliation": [
+    {
+      "period": "2026-01",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "records": 8,
+      "quantity": "1000",
+      "list_cost": "2000",
+      "delta": "0",
+      "rates": [
+        "2"
+      ]
+    }
+  ],
+  "breakdowns": {
+    "job": [
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "job": "",
+        "list_cost": "600"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "job": "daily",
+        "list_cost": "1400"
+      }
+    ],
+    "workload": [
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "workload": "BI",
+        "list_cost": "400"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "workload": "interactive",
+        "list_cost": "200"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "workload": "jobs",
+        "list_cost": "1400"
+      }
+    ],
+    "tag": [
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "tag": "",
+        "list_cost": "200"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "tag": "core",
+        "list_cost": "1400"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "tag": "ops",
+        "list_cost": "400"
+      }
+    ],
+    "resource": [
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "resource": "batch",
+        "list_cost": "1400"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "resource": "lab",
+        "list_cost": "200"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "resource": "sql",
+        "list_cost": "400"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "currency": "USD",
+      "list_cost": "1400",
+      "measured_runs": 4,
+      "complete": true,
+      "cost_per_success": "350",
+      "cost_per_unit": "0.35",
+      "p95_seconds": "100",
+      "success_rate": "1",
+      "units": "4000",
+      "workspace_id": "west",
+      "job": "daily"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lakehouse cost audit</title>
+<style>
+body{margin:auto;padding:4vw;max-width:1060px;background:#f7f8f4;color:#122e2e;font:16px/1.55 system-ui}
+h1{font-size:clamp(32px,5vw,64px);line-height:1.1;letter-spacing:-.05em;margin:24px 0}h2{font-size:23px;margin:2rem 0 .7rem}
+header{border-bottom:1px solid #81a397;padding-bottom:1rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+section{display:flex;flex-wrap:wrap;background:#123c3a;color:white;padding:1.4rem;gap:2rem;border-radius:14px}
+article{flex:auto}strong{display:block;font-size:clamp(25px,3vw,38px);color:#a1e7cb}
+p{max-width:75ch}summary{font-weight:650;cursor:pointer}details{padding:1rem;background:white;margin:8px 0;border-left:4px solid #288065}
+div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:10px;border-bottom:1px solid #ceddd5;white-space:nowrap}th{font-size:14px;text-transform:capitalize}a{color:inherit}
+</style>
+<header>Lakehouse / Synthetic demonstration</header><main><h1>Where is spend avoidable?</h1>
+<p>List prices only. The modeled range assumes 25–75% recovery of the largest eligible exposure per allocation. It is a sensitivity test, not an invoice forecast or realized saving.</p>
+<section><article>List cost · USD<strong>2,000.00</strong></article>
+        <article>Modeled opportunity<strong>197.50 – 592.50</strong></article>
+        <article>Measured runs<strong>4</strong></article></section>
+<h2>Workloads</h2><div tabindex="0"><table><thead><tr><th scope="col">workspace id</th><th scope="col">workload</th><th scope="col">list currency</th><th scope="col">list cost</th></tr></thead><tbody><tr><td>west</td><td>BI</td><td>USD</td><td>400</td></tr><tr><td>west</td><td>interactive</td><td>USD</td><td>200</td></tr><tr><td>west</td><td>jobs</td><td>USD</td><td>1400</td></tr></tbody></table></div>
+<h2>Review queue</h2><p>Expand a finding for its evidence and reversal plan. Overlapping opportunities receive no additional credit.</p>
+<details><summary>Eliminate repeated attempts · batch r4 · USD 100.00 – 300.00</summary>
+        <p>team-a · west · Retry cost share 50.0% · 100% coverage · medium confidence</p>
+        <p><b>Risk</b> Reduced resilience &nbsp; <b>Validate</b> Replay failed inputs and compare success rate &nbsp; <b>Rollback</b> Reinstate retry policy</p></details>
+<details><summary>Test a shorter auto-stop delay · sql  · USD 60.00 – 180.00</summary>
+        <p>team-b · west · Idle 60.0%, busy 6.0% · 100% coverage · low confidence</p>
+        <p><b>Risk</b> Cold starts &nbsp; <b>Validate</b> Check queue depth and p95 latency &nbsp; <b>Rollback</b> Restore previous auto-stop</p></details>
+<details><summary>Canary a smaller node size · batch r1 · USD 12.50 – 37.50</summary>
+        <p>team-a · west · p95 CPU 12.0%, memory 26.0% · 100% coverage · low confidence</p>
+        <p><b>Risk</b> Memory pressure &nbsp; <b>Validate</b> Compare spill, errors and p95 &nbsp; <b>Rollback</b> Restore previous size</p></details>
+<details><summary>Canary a smaller node size · batch r2 · USD 12.50 – 37.50</summary>
+        <p>team-a · west · p95 CPU 12.0%, memory 26.0% · 100% coverage · low confidence</p>
+        <p><b>Risk</b> Memory pressure &nbsp; <b>Validate</b> Compare spill, errors and p95 &nbsp; <b>Rollback</b> Restore previous size</p></details>
+<details><summary>Canary a smaller node size · batch r3 · USD 12.50 – 37.50</summary>
+        <p>team-a · west · p95 CPU 12.0%, memory 26.0% · 100% coverage · low confidence</p>
+        <p><b>Risk</b> Memory pressure &nbsp; <b>Validate</b> Compare spill, errors and p95 &nbsp; <b>Rollback</b> Restore previous size</p></details>
+<details><summary>Canary a smaller node size · batch r4 · overlap</summary>
+        <p>team-a · west · p95 CPU 12.0%, memory 26.0% · 100% coverage · low confidence</p>
+        <p><b>Risk</b> Memory pressure &nbsp; <b>Validate</b> Compare spill, errors and p95 &nbsp; <b>Rollback</b> Restore previous size</p></details>
+<details><summary>Inspect the outlier plan · batch r4 · review</summary>
+        <p>team-a · west · Run exceeds twice the peer median · 100% coverage · low confidence</p>
+        <p><b>Risk</b> Changing data volume &nbsp; <b>Validate</b> Compare input volume and query plan &nbsp; <b>Rollback</b> Revert plan changes</p></details>
+<details><summary>Assign a cost centre · lab  · review</summary>
+        <p>team-c · west · No cost-centre tag · 100% coverage · low confidence</p>
+        <p><b>Risk</b> Misallocation &nbsp; <b>Validate</b> Confirm owner and check next export &nbsp; <b>Rollback</b> Restore tag map</p></details>
+<details><summary>Review interactive lifetime · lab  · review</summary>
+        <p>team-c · west · 80 active hours · 100% coverage · low confidence</p>
+        <p><b>Risk</b> Interrupted sessions &nbsp; <b>Validate</b> Confirm working hours with owner &nbsp; <b>Rollback</b> Restore schedule</p></details>
+<h2>Job economics</h2><div tabindex="0"><table><thead><tr><th scope="col">workspace id</th><th scope="col">job</th><th scope="col">currency</th><th scope="col">list cost</th><th scope="col">cost per success</th><th scope="col">cost per unit</th><th scope="col">p95 seconds</th></tr></thead><tbody><tr><td>west</td><td>daily</td><td>USD</td><td>1400</td><td>350</td><td>0.35</td><td>100</td></tr></tbody></table></div>
+<h2>Ledger reconciliation</h2><div tabindex="0"><table><thead><tr><th scope="col">period</th><th scope="col">cloud</th><th scope="col">sku name</th><th scope="col">usage unit</th><th scope="col">list currency</th><th scope="col">records</th><th scope="col">quantity</th><th scope="col">list cost</th><th scope="col">delta</th></tr></thead><tbody><tr><td>2026-01</td><td>AWS</td><td>DEMO</td><td>DBU</td><td>USD</td><td>8</td><td>1000</td><td>2000</td><td>0</td></tr></tbody></table></div>
+<h2>Run coverage</h2><div tabindex="0"><table><thead><tr><th scope="col">currency</th><th scope="col">complete</th><th scope="col">cost per success</th><th scope="col">cost per unit</th><th scope="col">p95 seconds</th></tr></thead><tbody><tr><td>USD</td><td>False</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<h2>Contract rates</h2><div tabindex="0"><table><thead><tr><th scope="col">contract currency</th><th scope="col">contract cost</th></tr></thead><tbody><tr><td>USD</td><td>1500.00</td></tr></tbody></table></div>
+<h2>Separate supplied totals</h2><p>No records.</p>
+<p>Run KPIs require complete attribution. A dash means insufficient data. Supplied totals are separate and never added to list cost.</p></main></html>

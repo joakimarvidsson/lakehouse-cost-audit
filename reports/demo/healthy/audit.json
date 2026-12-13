@@ -1,0 +1,241 @@
+{
+  "valid": true,
+  "synthetic": true,
+  "record_count": 8,
+  "totals": [
+    {
+      "currency": "USD",
+      "list_cost": "1080",
+      "modeled_low": "0",
+      "modeled_high": "0",
+      "measured_runs": 4,
+      "complete": false,
+      "cost_per_success": null,
+      "cost_per_unit": null,
+      "p95_seconds": null,
+      "success_rate": null,
+      "units": null
+    }
+  ],
+  "findings": [],
+  "external_totals": [],
+  "telemetry": [
+    "contract_prices",
+    "nodes",
+    "queries",
+    "resources",
+    "runs",
+    "warehouse_events"
+  ],
+  "contract_totals": [
+    {
+      "contract_currency": "USD",
+      "contract_cost": "810.00"
+    }
+  ],
+  "allocations": [
+    {
+      "period": "2026-02",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "batch",
+      "job": "daily",
+      "run": "r1",
+      "workload": "jobs",
+      "tag": "core",
+      "owner": "team-a",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-02",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "batch",
+      "job": "daily",
+      "run": "r2",
+      "workload": "jobs",
+      "tag": "core",
+      "owner": "team-a",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-02",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "batch",
+      "job": "daily",
+      "run": "r3",
+      "workload": "jobs",
+      "tag": "core",
+      "owner": "team-a",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-02",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "batch",
+      "job": "daily",
+      "run": "r4",
+      "workload": "jobs",
+      "tag": "core",
+      "owner": "team-a",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-02",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "lab",
+      "job": "",
+      "run": "",
+      "workload": "interactive",
+      "tag": "dev",
+      "owner": "team-c",
+      "quantity": "100",
+      "list_cost": "200"
+    },
+    {
+      "period": "2026-02",
+      "workspace_id": "west",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "resource": "sql",
+      "job": "",
+      "run": "",
+      "workload": "BI",
+      "tag": "ops",
+      "owner": "team-b",
+      "quantity": "40",
+      "list_cost": "80"
+    }
+  ],
+  "reconciliation": [
+    {
+      "period": "2026-02",
+      "cloud": "AWS",
+      "sku_name": "DEMO",
+      "usage_unit": "DBU",
+      "list_currency": "USD",
+      "records": 8,
+      "quantity": "540",
+      "list_cost": "1080",
+      "delta": "0",
+      "rates": [
+        "2"
+      ]
+    }
+  ],
+  "breakdowns": {
+    "job": [
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "job": "",
+        "list_cost": "280"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "job": "daily",
+        "list_cost": "800"
+      }
+    ],
+    "workload": [
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "workload": "BI",
+        "list_cost": "80"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "workload": "interactive",
+        "list_cost": "200"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "workload": "jobs",
+        "list_cost": "800"
+      }
+    ],
+    "tag": [
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "tag": "core",
+        "list_cost": "800"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "tag": "dev",
+        "list_cost": "200"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "tag": "ops",
+        "list_cost": "80"
+      }
+    ],
+    "resource": [
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "resource": "batch",
+        "list_cost": "800"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "resource": "lab",
+        "list_cost": "200"
+      },
+      {
+        "list_currency": "USD",
+        "workspace_id": "west",
+        "resource": "sql",
+        "list_cost": "80"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "currency": "USD",
+      "list_cost": "800",
+      "measured_runs": 4,
+      "complete": true,
+      "cost_per_success": "200",
+      "cost_per_unit": "0.2",
+      "p95_seconds": "100",
+      "success_rate": "1",
+      "units": "4000",
+      "workspace_id": "west",
+      "job": "daily"
+    }
+  ]
+}

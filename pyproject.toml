@@ -1,0 +1,24 @@
+[project]
+name = "lakehouse-cost-audit"
+version = "0.1.0"
+description = "Reconcile Databricks billing exports and test cost hypotheses locally."
+requires-python = ">=3.12,<3.15"
+dependencies = ["duckdb==2.0.1"]
+license = "MIT"
+[project.scripts]
+lakehouse-cost-audit = "cost_audit.cli:main"
+[build-system]
+requires = ["uv_build>=0.10,<0.11"]
+build-backend = "uv_build"
+[tool.uv.build-backend]
+module-name = "cost_audit"
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14", "mypy>=1.18"]
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","UP","B","SIM"]
+[tool.mypy]
+strict = true
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,33 @@
+name: Audit checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: |
+          uv run --frozen ruff check src tests
+          uv run --frozen ruff format --check src tests
+          uv run --frozen mypy src tests
+          uv run --frozen pytest -q
+          uv run --frozen lakehouse-cost-audit demo --out .local/demo
+          diff -ru reports/demo .local/demo
+          uv run --frozen lakehouse-cost-audit validate .local/demo/inputs
+          uv run --frozen lakehouse-cost-audit audit .local/demo/inputs --out .local/result
+          uv run --frozen lakehouse-cost-audit report .local/result/audit.json --out .local/render
+          cmp .local/result/index.html .local/render/index.html
+          uv run --frozen lakehouse-cost-audit compare .local/demo/inputs .local/demo/healthy/inputs --out .local/comparison.json
+          cmp .local/demo/comparison.json .local/comparison.json
+          if git ls-files | grep -v '^reports/demo/' | grep -E '\.(csv|parquet|json|html)$|\.env'; then exit 1; fi

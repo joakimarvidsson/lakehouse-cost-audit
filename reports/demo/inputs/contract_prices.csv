@@ -1,0 +1,2 @@
+cloud,sku_name,usage_unit,currency_code,price_start_time,price_end_time,rate
+AWS,DEMO,DBU,USD,2026-01-01T00:00:00Z,,1.50

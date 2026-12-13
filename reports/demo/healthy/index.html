@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lakehouse cost audit</title>
+<style>
+body{margin:auto;padding:4vw;max-width:1060px;background:#f7f8f4;color:#122e2e;font:16px/1.55 system-ui}
+h1{font-size:clamp(32px,5vw,64px);line-height:1.1;letter-spacing:-.05em;margin:24px 0}h2{font-size:23px;margin:2rem 0 .7rem}
+header{border-bottom:1px solid #81a397;padding-bottom:1rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+section{display:flex;flex-wrap:wrap;background:#123c3a;color:white;padding:1.4rem;gap:2rem;border-radius:14px}
+article{flex:auto}strong{display:block;font-size:clamp(25px,3vw,38px);color:#a1e7cb}
+p{max-width:75ch}summary{font-weight:650;cursor:pointer}details{padding:1rem;background:white;margin:8px 0;border-left:4px solid #288065}
+div{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:10px;border-bottom:1px solid #ceddd5;white-space:nowrap}th{font-size:14px;text-transform:capitalize}a{color:inherit}
+</style>
+<header>Lakehouse / Synthetic demonstration</header><main><h1>Where is spend avoidable?</h1>
+<p>List prices only. The modeled range assumes 25–75% recovery of the largest eligible exposure per allocation. It is a sensitivity test, not an invoice forecast or realized saving.</p>
+<section><article>List cost · USD<strong>1,080.00</strong></article>
+        <article>Modeled opportunity<strong>0.00 – 0.00</strong></article>
+        <article>Measured runs<strong>4</strong></article></section>
+<h2>Workloads</h2><div tabindex="0"><table><thead><tr><th scope="col">workspace id</th><th scope="col">workload</th><th scope="col">list currency</th><th scope="col">list cost</th></tr></thead><tbody><tr><td>west</td><td>BI</td><td>USD</td><td>80</td></tr><tr><td>west</td><td>interactive</td><td>USD</td><td>200</td></tr><tr><td>west</td><td>jobs</td><td>USD</td><td>800</td></tr></tbody></table></div>
+<h2>Review queue</h2><p>Expand a finding for its evidence and reversal plan. Overlapping opportunities receive no additional credit.</p>
+<p>No rules triggered. Verify coverage before drawing conclusions.</p>
+<h2>Job economics</h2><div tabindex="0"><table><thead><tr><th scope="col">workspace id</th><th scope="col">job</th><th scope="col">currency</th><th scope="col">list cost</th><th scope="col">cost per success</th><th scope="col">cost per unit</th><th scope="col">p95 seconds</th></tr></thead><tbody><tr><td>west</td><td>daily</td><td>USD</td><td>800</td><td>200</td><td>0.2</td><td>100</td></tr></tbody></table></div>
+<h2>Ledger reconciliation</h2><div tabindex="0"><table><thead><tr><th scope="col">period</th><th scope="col">cloud</th><th scope="col">sku name</th><th scope="col">usage unit</th><th scope="col">list currency</th><th scope="col">records</th><th scope="col">quantity</th><th scope="col">list cost</th><th scope="col">delta</th></tr></thead><tbody><tr><td>2026-02</td><td>AWS</td><td>DEMO</td><td>DBU</td><td>USD</td><td>8</td><td>540</td><td>1080</td><td>0</td></tr></tbody></table></div>
+<h2>Run coverage</h2><div tabindex="0"><table><thead><tr><th scope="col">currency</th><th scope="col">complete</th><th scope="col">cost per success</th><th scope="col">cost per unit</th><th scope="col">p95 seconds</th></tr></thead><tbody><tr><td>USD</td><td>False</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<h2>Contract rates</h2><div tabindex="0"><table><thead><tr><th scope="col">contract currency</th><th scope="col">contract cost</th></tr></thead><tbody><tr><td>USD</td><td>810.00</td></tr></tbody></table></div>
+<h2>Separate supplied totals</h2><p>No records.</p>
+<p>Run KPIs require complete attribution. A dash means insufficient data. Supplied totals are separate and never added to list cost.</p></main></html>

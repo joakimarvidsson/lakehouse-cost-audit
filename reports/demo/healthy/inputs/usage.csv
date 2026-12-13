@@ -1,0 +1,9 @@
+record_id,record_type,workspace_id,cloud,sku_name,usage_unit,usage_end_time,usage_quantity,resource,job,run,workload,tag,owner
+1,ORIGINAL,west,AWS,DEMO,DBU,2026-02-10T06:00:00Z,100,batch,daily,r1,jobs,core,team-a
+2,ORIGINAL,west,AWS,DEMO,DBU,2026-02-10T06:00:00Z,100,batch,daily,r2,jobs,core,team-a
+3,ORIGINAL,west,AWS,DEMO,DBU,2026-02-10T06:00:00Z,100,batch,daily,r3,jobs,core,team-a
+4,ORIGINAL,west,AWS,DEMO,DBU,2026-02-10T06:00:00Z,100,batch,daily,r4,jobs,core,team-a
+5,ORIGINAL,west,AWS,DEMO,DBU,2026-02-10T06:00:00Z,80,sql,,,BI,ops,team-b
+6,RETRACTION,west,AWS,DEMO,DBU,2026-02-10T06:00:00Z,-80,sql,,,BI,ops,team-b
+7,RESTATEMENT,west,AWS,DEMO,DBU,2026-02-10T06:00:00Z,40,sql,,,BI,ops,team-b
+8,ORIGINAL,west,AWS,DEMO,DBU,2026-02-10T06:00:00Z,100,lab,,,interactive,dev,team-c

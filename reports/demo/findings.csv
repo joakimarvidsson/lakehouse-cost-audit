@@ -1,0 +1,10 @@
+rule,owner,resource,workspace,job,run,allocation,currency,evidence,coverage,confidence,counterfactual,risk,validation,rollback,low,high,disposition
+oversized,team-a,batch,west,daily,r1,0,USD,"p95 CPU 12.0%, memory 26.0%",1,low,Canary a smaller node size,Memory pressure,"Compare spill, errors and p95",Restore previous size,12.5000,37.5000,modeled
+oversized,team-a,batch,west,daily,r2,1,USD,"p95 CPU 12.0%, memory 26.0%",1,low,Canary a smaller node size,Memory pressure,"Compare spill, errors and p95",Restore previous size,12.5000,37.5000,modeled
+oversized,team-a,batch,west,daily,r3,2,USD,"p95 CPU 12.0%, memory 26.0%",1,low,Canary a smaller node size,Memory pressure,"Compare spill, errors and p95",Restore previous size,12.5000,37.5000,modeled
+retry,team-a,batch,west,daily,r4,3,USD,Retry cost share 50.0%,1,medium,Eliminate repeated attempts,Reduced resilience,Replay failed inputs and compare success rate,Reinstate retry policy,100.000,300.000,modeled
+oversized,team-a,batch,west,daily,r4,3,USD,"p95 CPU 12.0%, memory 26.0%",1,low,Canary a smaller node size,Memory pressure,"Compare spill, errors and p95",Restore previous size,0.00,0.00,overlap
+expensive_run,team-a,batch,west,daily,r4,3,USD,Run exceeds twice the peer median,1,low,Inspect the outlier plan,Changing data volume,Compare input volume and query plan,Revert plan changes,0.00,0.00,review
+missing_tag,team-c,lab,west,,,4,USD,No cost-centre tag,1,low,Assign a cost centre,Misallocation,Confirm owner and check next export,Restore tag map,0.00,0.00,review
+interactive,team-c,lab,west,,,4,USD,80 active hours,1,low,Review interactive lifetime,Interrupted sessions,Confirm working hours with owner,Restore schedule,0.00,0.00,review
+idle_warehouse,team-b,sql,west,,,5,USD,"Idle 60.0%, busy 6.0%",1,low,Test a shorter auto-stop delay,Cold starts,Check queue depth and p95 latency,Restore previous auto-stop,60.0000,180.0000,modeled
