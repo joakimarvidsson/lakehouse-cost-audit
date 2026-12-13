@@ -8,6 +8,17 @@ A local, read-only CLI for reviewing scoped Databricks billing exports. It recon
 
 [Sample dashboard source](reports/demo/index.html) · [Findings](reports/demo/findings.csv) · [Comparison](reports/demo/comparison.json) · [Audit design and assumptions](docs/architecture.md)
 
+## New in v0.2
+
+[Review an inference spike and diagnose SQL pressure](docs/workloads.md) or [inspect nine synthetic findings](https://joakimarvidsson.github.io/research/#finops). Use a fresh output directory. The second command checks scoped monthly totals for AWS, BigQuery and Snowflake against example statements.
+
+```sh
+uv run lakehouse-cost-audit review --out .local/review --reduction 0.10
+uv run lakehouse-cost-audit reconcile examples/monthly
+```
+
+Open `.local/review/index.html` and print to PDF. An optional `--pdf` flag uses a locally installed WeasyPrint executable. No cloud queries or configuration changes are made.
+
 ## Run the demonstration
 
 Use Python 3.12–3.14 and uv. The first sync needs the locked packages or a populated cache. Subsequent runs work offline.
@@ -48,7 +59,7 @@ Suppose one job slows from 100 to 280 seconds at p95 while another stays at 300 
 
 ## Evidence boundary
 
-v0.1 validates the implementation against synthetic exports. No live Databricks query, customer invoice or cloud savings has been verified. Test on a permitted, pseudonymized export and independently reconcile costs before using findings operationally. No cluster or job changes occur here.
+The test suite validates the implementation against synthetic exports. No live Databricks query, customer invoice or cloud savings has been verified. Test on a permitted, pseudonymized export and independently reconcile costs before using findings operationally. No cluster or job changes occur here.
 
 ```sh
 uv run pytest -q

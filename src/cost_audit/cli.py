@@ -2,20 +2,30 @@
 
 import argparse
 import json
+import subprocess
 from decimal import Decimal as D
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import duckdb
 
-from .demo import generate
+from .demo import generate, performance_demo
 from .engine import audit, compare
+from .reconcile import reconcile
 from .report import write_report
+from .review import publish_review, review
 
 
 def run() -> int:
     parser = argparse.ArgumentParser(prog="lakehouse-cost-audit")
     sub = parser.add_subparsers(dest="command", required=True)
+    other = sub.add_parser("reconcile")
+    other.add_argument("input", type=Path)
+    inspect = sub.add_parser("review")
+    inspect.add_argument("input", type=Path, nargs="?")
+    inspect.add_argument("--out", required=True, type=Path)
+    inspect.add_argument("--reduction", default="0.10")
+    inspect.add_argument("--pdf", action="store_true")
     for command in ("validate", "audit", "compare", "report", "demo"):
         cmd = sub.add_parser(command)
         if command != "demo":
@@ -25,6 +35,21 @@ def run() -> int:
         if command != "validate":
             cmd.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
+    if args.command == "reconcile":
+        report = reconcile(args.input)
+        print(json.dumps(report, default=str, indent=2))
+        return 0 if report["reconciled"] else 2
+    if args.command == "review":
+        with TemporaryDirectory() as temp:
+            folder = args.input or Path(temp) / "inputs"
+            if args.input is None:
+                performance_demo(folder)
+            data = review(folder, D(args.reduction), args.input is None)
+            publish_review(data, args.out, args.pdf)
+            if args.input is None:
+                performance_demo(args.out / "inputs")
+        print(args.out / "index.html")
+        return 0
     if args.command == "demo":
         with TemporaryDirectory() as d:
             root = Path(d)
@@ -80,5 +105,12 @@ def run() -> int:
 def main() -> None:
     try:
         raise SystemExit(run())
-    except (OSError, ValueError, KeyError, duckdb.Error, ArithmeticError) as e:
+    except (
+        subprocess.SubprocessError,
+        OSError,
+        ValueError,
+        KeyError,
+        duckdb.Error,
+        ArithmeticError,
+    ) as e:
         raise SystemExit(f"Audit stopped: {e}") from e

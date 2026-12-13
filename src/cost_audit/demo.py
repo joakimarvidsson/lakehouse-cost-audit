@@ -117,3 +117,76 @@ def generate(folder: Path, healthy: bool = False) -> None:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(COLUMNS[name].split())
             writer.writerows(rows)
+
+
+def performance_demo(folder: Path) -> None:
+    from .review import FIELDS
+
+    folder.mkdir(parents=True, exist_ok=False)
+    with (folder / "list_prices.csv").open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(COLUMNS["list_prices"].split())
+        w.writerow(["AWS", "DEMO", "DBU", "USD", "2026-01-01T00:00:00Z", "", "2"])
+    with (folder / "usage.csv").open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(COLUMNS["usage"].split())
+        for resource, workload, values in [
+            ("forecast", "inference", [200, 220, 210, 400]),
+            ("reporting", "sql", [100, 105, 110, 115]),
+        ]:
+            for m, v in enumerate(values, 1):
+                w.writerow(
+                    [
+                        resource + str(m),
+                        "ORIGINAL",
+                        "west",
+                        "AWS",
+                        "DEMO",
+                        "DBU",
+                        f"2026-{m:02}-15T12:00:00Z",
+                        v,
+                        resource,
+                        "",
+                        "",
+                        workload,
+                        "core",
+                        "team-a",
+                    ]
+                )
+    with (folder / "performance.csv").open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(FIELDS)
+        w.writerow(
+            [
+                "2026-04",
+                "west",
+                "forecast",
+                "inference",
+                "USD",
+                "1",
+                "",
+                "",
+                "",
+                "",
+                "0.18",
+                "40000000",
+                "200000",
+            ]
+        )
+        w.writerow(
+            [
+                "2026-04",
+                "west",
+                "reporting",
+                "sql",
+                "USD",
+                "1",
+                "100",
+                "1600",
+                "12",
+                "0.25",
+                "",
+                "",
+                "",
+            ]
+        )

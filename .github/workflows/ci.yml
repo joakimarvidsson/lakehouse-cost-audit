@@ -30,4 +30,6 @@ jobs:
           cmp .local/result/index.html .local/render/index.html
           uv run --frozen lakehouse-cost-audit compare .local/demo/inputs .local/demo/healthy/inputs --out .local/comparison.json
           cmp .local/demo/comparison.json .local/comparison.json
-          if git ls-files | grep -v '^reports/demo/' | grep -E '\.(csv|parquet|json|html)$|\.env'; then exit 1; fi
+          uv run --frozen lakehouse-cost-audit review --out .local/monthly
+          uv run --frozen lakehouse-cost-audit reconcile examples/monthly
+          if git ls-files | grep -Ev '^(reports/demo/|examples/monthly/(services|statement)\.csv$)' | grep -E '\.(csv|parquet|json|html)$|\.env'; then exit 1; fi

@@ -1,6 +1,6 @@
 [project]
 name = "lakehouse-cost-audit"
-version = "0.1.1"
+version = "0.2.0"
 description = "Reconcile Databricks billing exports and test cost hypotheses locally."
 requires-python = ">=3.12,<3.15"
 dependencies = ["duckdb==2.0.1"]

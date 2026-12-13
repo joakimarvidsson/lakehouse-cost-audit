@@ -1,0 +1,4 @@
+provider,period,currency,amount
+aws,2026-04,USD,800
+bigquery,2026-04,AUD,400
+snowflake,2026-04,USD,500

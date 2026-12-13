@@ -1,0 +1,5 @@
+provider,period,currency,service,amount
+aws,2026-04,USD,compute,900
+aws,2026-04,USD,adjustment,-100
+bigquery,2026-04,AUD,analysis,400
+snowflake,2026-04,USD,warehouse,500
