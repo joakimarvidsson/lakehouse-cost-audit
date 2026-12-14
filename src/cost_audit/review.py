@@ -68,9 +68,17 @@ def review(folder: Path, reduction: D, synthetic: bool = False) -> Row:
             raise ValueError("Resolve unmatched pricing before review")
         allocations.extend(ledger["allocations"])
     signals = telemetry(folder)
+    if not periods:
+        raise ValueError("No usage records")
+    # Corrections can remove every allocation in the most recent input period.
+    latest = max(periods)
+    missing = []
     observations = []
     for key, items in sorted(group(allocations, GRAIN).items()):
         history = group(items, "period")
+        last_seen = max(history)[0]
+        if last_seen != latest:
+            missing.append(dict(zip(GRAIN.split(), key, strict=True)) | {"last_seen": last_seen})
         prev: dict[int, D] = {}
         for (period,), batch in sorted(history.items()):
             cost = amount(batch)
@@ -129,13 +137,19 @@ def review(folder: Path, reduction: D, synthetic: bool = False) -> Row:
         raise ValueError("Telemetry without a matching billable workload")
     if not observations:
         raise ValueError("No positive usage")
-    return dict(synthetic=synthetic, reduction=reduction, observations=observations)
+    return dict(
+        synthetic=synthetic,
+        reduction=reduction,
+        observations=observations,
+        latest_period=latest,
+        missing_workloads=missing,
+    )
 
 
 def render_review(data: Row) -> str:
     title = "Synthetic demonstration" if data["synthetic"] else "Local analysis"
     rows = data["observations"]
-    last = max(row["period"] for row in rows)
+    last = data["latest_period"]
     parts = [
         f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -149,6 +163,18 @@ small{{color:#426263}}strong{{color:#005e51}}@media print{{body{{font:10pt/1.4 s
 <h1>Which workloads warrant a closer look?</h1>
 <p>List cost and a sensitivity scenario for {data["reduction"]:.1%} less metered usage at fixed rates. No change in service quality or actual savings has been established. Baseline is the median of three preceding consecutive months.</p>"""
     ]
+    if not any(r["period"] == last for r in rows):
+        parts.append(
+            "<p><strong>No positive net usage in this period.</strong> Check corrections and export coverage before comparing spend.</p>"
+        )
+    if data["missing_workloads"]:
+        parts.append(
+            "<h2>Previously billed workloads absent this month</h2><p>Check for incomplete exports, reversals or retired resources. No savings inferred.</p><ul>"
+        )
+        for entry in data["missing_workloads"]:
+            label = " / ".join(esc(entry[field]) for field in GRAIN.split())
+            parts.append(f"<li>{label} · last billed {esc(entry['last_seen'])}</li>")
+        parts.append("</ul>")
     for row in rows:
         if row["period"] != last:
             continue

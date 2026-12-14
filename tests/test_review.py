@@ -60,3 +60,53 @@ def test_reconciliation(tmp_path: Path) -> None:
     p.write_text(p.read_text() + p.read_text().splitlines()[-1] + "\n")
     with pytest.raises(ValueError, match="Duplicate"):
         reconcile(src)
+
+
+def test_fully_retracted_latest_month_never_displays_stale_spend(tmp_path: Path) -> None:
+    src = tmp_path / "in"
+    performance_demo(src)
+    (src / "performance.csv").unlink()
+    usage = src / "usage.csv"
+    april = [line.split(",") for line in usage.read_text().splitlines() if "2026-04" in line]
+    with usage.open("a") as stream:
+        for row in april:
+            row[0] += "-cancel"
+            row[1] = "RETRACTION"
+            row[7] = "-" + row[7]
+            stream.write(",".join(row) + "\n")
+    result = review(src, D("0.1"))
+    html = render_review(result)
+    assert "2026-04 UTC" in html
+    assert "USD 420.00" not in html
+    assert "No positive net usage" in html
+    assert len(result["missing_workloads"]) == 2
+
+
+def test_one_missing_workload_is_flagged_without_zero_cost(tmp_path: Path) -> None:
+    src = tmp_path / "in"
+    performance_demo(src)
+    (src / "performance.csv").unlink()
+    usage = src / "usage.csv"
+    usage.write_text(
+        "\n".join(
+            line
+            for line in usage.read_text().splitlines()
+            if "2026-04" not in line or "reporting" not in line
+        )
+        + "\n"
+    )
+    result = review(src, D(0))
+    assert result["missing_workloads"] == [
+        dict(
+            workspace_id="west",
+            resource="reporting",
+            workload="sql",
+            list_currency="USD",
+            last_seen="2026-03",
+        )
+    ]
+    html = render_review(result)
+    assert "USD 800.00" in html and "USD 0.00" not in html
+    assert "reporting" in html and "2026-03" in html
+    result["missing_workloads"][0]["resource"] = "<script>"
+    assert "<script>" not in render_review(result)
